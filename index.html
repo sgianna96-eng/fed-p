@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Per Te</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#fdf8f4;
+    font-family:'Poppins',sans-serif;
+    color:#4b3f3f;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:60px 20px 100px;
+    text-align:center;
+}
+
+.intro{
+    margin-bottom:20px;
+    animation:fadeIn 2s ease;
+}
+
+.intro h1{
+    font-family:'Cormorant Garamond',serif;
+    font-size:2.7rem;
+    font-weight:400;
+    line-height:1.6;
+    max-width:900px;
+    margin:auto;
+}
+
+.subtitle{
+    margin:25px auto 80px;
+    font-size:1rem;
+    max-width:700px;
+    color:#6b5b5b;
+    line-height:1.6;
+    opacity:0.9;
+    animation:fadeIn 2.5s ease;
+}
+
+.cards{
+    display:flex;
+    justify-content:center;
+    gap:35px;
+    flex-wrap:wrap;
+}
+
+.card{
+    width:240px;
+    height:340px;
+    perspective:1200px;
+    cursor:pointer;
+    transition:transform 0.3s ease;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card-inner{
+    position:relative;
+    width:100%;
+    height:100%;
+    transition:transform 0.8s;
+    transform-style:preserve-3d;
+}
+
+.card.flipped .card-inner{
+    transform:rotateY(180deg);
+}
+
+.card-front,
+.card-back{
+    position:absolute;
+    width:100%;
+    height:100%;
+    border-radius:24px;
+    backface-visibility:hidden;
+    box-shadow:0 12px 30px rgba(0,0,0,0.08);
+    padding:25px;
+}
+
+.card-front{
+    background:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.card-back{
+    background:#fff4f4;
+    transform:rotateY(180deg);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    line-height:1.8;
+    font-size:0.95rem;
+}
+
+.flower{
+    font-size:5.5rem;
+    margin-bottom:15px;
+}
+
+.card-title{
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.7rem;
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media(max-width:768px){
+
+    .intro h1{
+        font-size:2rem;
+    }
+
+    .card{
+        width:220px;
+        height:320px;
+    }
+
+    .flower{
+        font-size:5rem;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="intro">
+<h1>
+Ho sempre tenuto la finestra chiusa perché sapevo quanto forte potesse essere il vento.<br>
+Poi un giorno ho aperto la finestra...
+</h1>
+</div>
+
+<div class="subtitle">
+Ogni fiore all'interno del mazzo ha un significato. Clicca sulle icone per scoprirlo.
+</div>
+
+<div class="cards">
+
+<div class="card" onclick="flipCard(this)">
+<div class="card-inner">
+
+<div class="card-front">
+<div class="flower">🌻</div>
+<div class="card-title">Girasole</div>
+</div>
+
+<div class="card-back">
+È il fiore che racconta il calore umano e la verità dei gesti sinceri; è il viaggio silenzioso dal gelo della distanza alla pienezza di un cuore che si apre alla vita.
+</div>
+
+</div>
+</div>
+
+<div class="card" onclick="flipCard(this)">
+<div class="card-inner">
+
+<div class="card-front">
+<div class="flower">🌸</div>
+<div class="card-title">Peonia</div>
+</div>
+
+<div class="card-back">
+Custodisce la dolce fragilità delle emozioni che sbocciano lentamente, parlando di attese pazienti, di tenerezza e di sentimenti che maturano con il tempo.
+</div>
+
+</div>
+</div>
+
+<div class="card" onclick="flipCard(this)">
+<div class="card-inner">
+
+<div class="card-front">
+<div class="flower">💠</div>
+<div class="card-title">Ortensia</div>
+</div>
+
+<div class="card-back">
+È il fiore delle parole finalmente trovate, della comprensione profonda e delle emozioni trattenute troppo a lungo che, infine, si lasciano fiorire.
+</div>
+
+</div>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function flipCard(card){
+    card.classList.toggle("flipped");
+}
+
+</script>
+
+</body>
+</html>
